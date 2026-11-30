@@ -34,7 +34,6 @@ The root POM manages **internal module versions** only (`nuxeo-coldstorage`, `nu
 - **Maven** multi-module, inheriting from `nuxeo-parent`
 - **Java 25** with `<release>25</release>` (inherited from nuxeo-parent)
 - **Maven 3.6.3+** required
-- **Node.js v22.17.0** required for web module
 - Default build: `mvn clean install`
 - Skip tests: `mvn clean install -DskipTests`
 - Code formatting: `mvn spotless:check` / `mvn spotless:apply` (Eclipse formatter, ratcheted from `origin/lts-2027`)
