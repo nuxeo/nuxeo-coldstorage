@@ -85,7 +85,7 @@ pipeline {
     NUXEO_VERSION = nxMvn.getProperty(key: 'project.parent.version')
     VERSION = nxUtils.getVersion()
     NUXEO_COLDSTORAGE_PACKAGE_PATH = "nuxeo-coldstorage-package/target/nuxeo-coldstorage-package-${VERSION}.zip"
-    NUXEO_WEB_UI_VERSION = getWebUIVersion()
+    NUXEO_WEB_UI_VERSION = "2027.1.0-alpha.000"
   }
   stages {
     stage('Set labels') {
@@ -223,7 +223,7 @@ pipeline {
             // target connect preprod if nuxeo-parent is a snapshot version or a build version
             def clidSecret = env.NUXEO_VERSION.matches("^\\d+\\.\\d+(-SNAPSHOT|\\.\\d+)\$") ? 'instance-clid-preprod' : 'instance-clid'
             def clid = nxK8s.getSecretData(namespace: 'platform', name: clidSecret, key: 'instance\\.clid')
-            def connectUrl = clidSecret.contains('preprod') ? CONNECT_PREPROD_SITE_URL : CONNECT_PROD_SITE_URL
+            def connectUrl = CONNECT_PREPROD_SITE_URL
             def nuxeoWebUIPackage = "nuxeo-web-ui-${NUXEO_WEB_UI_VERSION}"
 
             nxWithGitHubStatus(context: 'docker/build') {
