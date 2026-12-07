@@ -23,8 +23,10 @@ String getWebUIVersion() {
     dir('nuxeo-coldstorage-web') {
       return sh(
         returnStdout: true,
+        // Web UI pre-release marketplace packages pad the pre-release number (npm alpha.1 -> package alpha.001)
         script: '''
-          jq --raw-output '.packages."node_modules/@nuxeo/nuxeo-web-ui-ftest".version' package-lock.json
+          jq -r '.packages."node_modules/@nuxeo/nuxeo-web-ui-ftest".version' package-lock.json \
+          | awk -F'-' '{ if (NF > 1) { split($2, a, "."); printf "%s-%s.%03d\\n", $1, a[1], a[2] } else print $1 }'
         '''
       ).trim()
     }
